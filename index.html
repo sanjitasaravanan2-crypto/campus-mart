@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Mart</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+}
+header{
+    background:#4f46e5;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+.container{
+    width:90%;
+    margin:auto;
+    padding:20px;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+input,select,button{
+    padding:10px;
+    margin:5px;
+}
+button{
+    background:#4f46e5;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+th{
+    background:#4f46e5;
+    color:white;
+}
+.low-stock{
+    color:red;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Campus Mart Inventory System</h1>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Add Item</h2>
+
+        <input type="text" id="name" placeholder="Item Name">
+
+        <select id="category">
+            <option>Stationery</option>
+            <option>Books</option>
+            <option>Food</option>
+            <option>Others</option>
+        </select>
+
+        <input type="number" id="price" placeholder="Price">
+        <input type="number" id="stock" placeholder="Stock">
+
+        <button onclick="addItem()">Add Item</button>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+        <h2>Inventory</h2>
+
+        <input type="text" id="search"
+               placeholder="Search Item"
+               onkeyup="renderTable()">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+let items = [];
+
+function addItem(){
+    const name = document.getElementById("name").value;
+    const category = document.getElementById("category").value;
+    const price = document.getElementById("price").value;
+    const stock = document.getElementById("stock").value;
+
+    if(!name || !price || !stock){
+        alert("Fill all fields");
+        return;
+    }
+
+    items.push({
+        name,
+        category,
+        price,
+        stock
+    });
+
+    renderTable();
+
+    document.getElementById("name").value="";
+    document.getElementById("price").value="";
+    document.getElementById("stock").value="";
+}
+
+function renderTable(){
+    const search =
+      document.getElementById("search").value.toLowerCase();
+
+    let html="";
+
+    items
+    .filter(item =>
+        item.name.toLowerCase().includes(search))
+    .forEach(item => {
+
+        const status =
+          item.stock <= 5
+          ? '<span class="low-stock">Low Stock</span>'
+          : 'Available';
+
+        html += `
+        <tr>
+            <td>${item.name}</td>
+            <td>${item.category}</td>
+            <td>₹${item.price}</td>
+            <td>${item.stock}</td>
+            <td>${status}</td>
+        </tr>`;
+    });
+
+    document.getElementById("tableBody").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
